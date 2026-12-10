@@ -1,1 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurav Ghosh ServiceNow capability map</title>
+<meta name="claude:search" content="An interactive capability map of a ServiceNow implementation specialist and business analyst. Layers show business analysis work, ServiceNow modules, platform build skills and integrations, with ten organisations below. Clicking a module or an organisation highlights where each was applied and lists the projects. Similar to a portfolio one-pager or a skills architecture diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, professional portfolio one-pager for recruiters.
+   IDEA: a solution-architecture stack, like a platform reference diagram.
+   PICTURE: the layered stack itself, live: click a module or organisation to trace links.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the selected trace; Red Hat Display + Text.
+   LAYOUT: title band, then the stack full width, organisations grid, then the trace panel. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0f1a3a);--ink:light-dark(#0b1f4b,#e8ecf7);--muted:light-dark(#4a5878,#a6b0cc);--line:light-dark(#d5dbea,#263359);--band:#0b1f4b;--acc:#e0115f;--accbg:light-dark(#fde7ef,#3a0f24);--ba:light-dark(#eeedfe,#26215c);--bainc:light-dark(#3c3489,#cecbf6);--sn:light-dark(#e1f5ee,#04342c);--snink:light-dark(#085041,#9fe1cb);--chip:light-dark(#eef1f7,#16234a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#fff;padding:clamp(24px,4vw,44px) 0}
+.top h1{font-size:clamp(32px,5vw,48px);line-height:1.05;text-wrap:balance}
+.top p{margin:8px 0 0;color:#c9d3ee;max-width:70ch}
+.top .ct{font-size:14px;color:#9fb0dc;margin-top:10px}
+</style>
+<header class="top"><div class="wrap">
+  <h1>Gaurav Ghosh</h1>
+  <p>ServiceNow Implementation Specialist &amp; Business Analyst. 12+ years taking ServiceNow from requirements and fit-gap through configuration, integration, UAT, go-live and upgrades.</p>
+  <div class="ct">Bengaluru, India · <a href="https://linkedin.com/in/grv019" style="color:#fff">linkedin.com/in/grv019</a></div>
+</div></header>
 
+<style>
+main{padding:24px 0 48px}
+.hint{font-size:14px;color:var(--muted);margin:0 0 14px}
+.layer{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.lh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.lh h2{font-size:17px}.lh span{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;padding:4px 11px;border-radius:999px;background:var(--chip)}
+.ba .chip{background:var(--ba);color:var(--bainc)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;transition:opacity .2s,border-color .2s,background .2s}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mod{background:var(--sn);color:var(--snink);border-color:transparent}
+.card b{display:block;font:500 15px/1.3 "Red Hat Display",sans-serif}
+.card small{display:block;font-size:13px;line-height:1.4;opacity:.85;margin-top:2px}
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.org{background:var(--panel)}
+.org i{font-style:normal;color:var(--acc);font-size:13px;font-weight:500;display:block;margin-top:4px}
+.on{border-color:var(--acc)!important;background:var(--accbg)!important;color:var(--ink)!important}
+.dim{opacity:.32}
+</style>
+<main class="wrap">
+  <p class="hint">Select a module or an organisation to trace where the work was done. Select it again to clear.</p>
+
+  <section class="layer ba"><div class="lh"><h2>Business analysis layer</h2><span>About 35% of the work</span></div>
+    <div class="chips" id="ba"></div></section>
+
+  <section class="layer"><div class="lh"><h2>ServiceNow solution layer</h2><span>About 65% of the work</span></div>
+    <div class="mods" id="mods"></div></section>
+
+  <section class="layer"><div class="lh"><h2>Platform build layer</h2></div><div class="chips" id="plat"></div></section>
+  <section class="layer"><div class="lh"><h2>Integration layer</h2></div><div class="chips" id="intg"></div></section>
+
+  <section class="layer"><div class="lh"><h2>Organisations, newest first</h2></div><div class="orgs" id="orgs"></div></section>
+
+<style>
+.trace{background:var(--panel);border:1px solid var(--line);border-left:0;border-radius:0 14px 14px 0;box-shadow:inset 4px 0 0 var(--acc);padding:16px 18px;min-height:96px}
+.trace h3{font-size:18px;margin-bottom:6px}
+.trace ul{margin:6px 0 0;padding-left:20px}.trace li{margin:3px 0}
+.trace .m{color:var(--muted);font-size:14px}
+</style>
+  <section class="trace" id="trace" aria-live="polite"></section>
+</main>
+
+<script>
+{
+const BA=["Discovery workshops","BRD / FRD / FSD","Fit-gap analysis","As-is / to-be mapping","User stories & acceptance criteria","Traceability & RACI","UAT & defect triage","Change & adoption"];
+const PLAT=["Flow Designer & subflows","Business rules & client scripts","Script includes / GlideAjax","UI & data policies","ACLs & domain separation","Import sets & transform maps","Update sets","ATF","Performance Analytics","Release upgrades & clones"];
+const INTG=["IntegrationHub spokes","REST / SOAP","MID Server","Salesforce","Jira","Microsoft Teams","Kafka","AWS / Azure","SIEM & scanners","LDAP / AD / SSO"];
+const MODS=[
+ {k:"itsm",n:"ITSM & catalog",d:"Incident, problem, change, request, portal"},
+ {k:"itom",n:"ITOM",d:"Discovery, service mapping, event management"},
+ {k:"cmdb",n:"CMDB / CSDM",d:"Data model, reconciliation, CMDB health"},
+ {k:"irm",n:"IRM / GRC",d:"Risk, policy & compliance, audit, TPRM, BCM"},
+ {k:"hrsd",n:"HRSD",d:"HR cases, Employee Center, lifecycle events"},
+ {k:"csm",n:"CSM",d:"Cases, entitlements, workspaces, portal"},
+ {k:"ai",n:"AI & automation",d:"Now Assist, Virtual Agent, Agentic AI"}];
+const ORGS=[
+ {id:"cb",n:"coder's brain",y:"2025–26",t:"ServiceNow Consultant — Implementation Architect",m:["itom","cmdb","ai"],tag:"ITOM · CMDB · AI · Upgrades",p:["Enterprise IT Operations Management (ITOM) implementation","AI-powered service operations: Now Assist, Virtual Agent & Agentic AI"]},
+ {id:"bb",n:"Black Buck Insight",y:"2024–25",t:"Lead Management Consultant (Implementation Specialist / Senior BA)",m:["hrsd"],tag:"HRSD · Upgrades",p:["HR Service Delivery implementation & automation, TransUnion CIBIL"]},
+ {id:"tr",n:"Trianz Holdings",y:"2023–24",t:"ServiceNow Implementation Consultant / BA",m:["csm"],tag:"CSM · Integrations",p:["Customer Service Management & enterprise integrations, Equinix"]},
+ {id:"htc",n:"HTC Global Services",y:"2022–23",t:"ServiceNow Implementation Consultant / BA",m:["irm"],tag:"IRM / GRC · Upgrades",p:["Enterprise IRM / GRC implementation, World Bank"]},
+ {id:"ness",n:"Ness Digital Engineering",y:"2021",t:"Senior Documentation Writer & Agile Trainer",m:[],tag:"BA · Agile training",p:["Scrum for Product Owners enablement programme"]},
+ {id:"c5",n:"Course 5 Intelligence",y:"2020–21",t:"ServiceNow Implementation Consultant / Business Analyst",m:["cmdb","irm"],tag:"CMDB / CSDM · GRC",p:["CMDB / CSDM data model & compliance monitoring, Intel"]},
+ {id:"jn",n:"Juniper Networks",y:"2018–20",t:"ServiceNow Business Process Consultant",m:["itsm"],tag:"ITSM · Catalog · Portal",p:["Employee onboarding application (ITSM)","Enterprise self-service portal modernisation"]},
+ {id:"acc",n:"Accenture",y:"2017–18",t:"Senior Business Associate, ServiceNow Consultant",m:["itsm"],tag:"ITSM · Catalog",p:["ITSM implementation & enhancements"]},
+ {id:"exl",n:"EXL Services",y:"2015–17",t:"Associate Business Analyst",m:["itsm","cmdb","irm"],tag:"ITSM · CMDB · GRC",p:["ITSM, CMDB & GRC implementation for banking operations"]},
+ {id:"ai247",n:"24/7.ai",y:"2014–15",t:"ServiceNow Administrator Advisor",m:["itsm"],tag:"ITSM · Platform admin",p:["ServiceNow platform operations & MID Server hardening"]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chip=a=>a.map(s=>`<span class="chip">${esc(s)}</span>`).join("");
+document.getElementById("ba").innerHTML=chip(BA);
+document.getElementById("plat").innerHTML=chip(PLAT);
+document.getElementById("intg").innerHTML=chip(INTG);
+document.getElementById("mods").innerHTML=MODS.map(m=>`<button class="card mod" data-k="${m.k}"><b>${esc(m.n)}</b><small>${esc(m.d)}</small></button>`).join("");
+document.getElementById("orgs").innerHTML=ORGS.map(o=>`<button class="card org" data-o="${o.id}"><b>${esc(o.n)}</b><small>${esc(o.y)}</small><i>${esc(o.tag)}</i></button>`).join("");
+const trace=document.getElementById("trace");
+const idle=`<h3>Trace a connection</h3><p class="m">Pick any module above to see every organisation where it was applied, or pick an organisation to see its role, projects and modules.</p>`;
+trace.innerHTML=idle;
+let cur=null;
+const mEls=[...document.querySelectorAll(".mod")],oEls=[...document.querySelectorAll(".org")];
+function paint(mk,ok){mEls.forEach(e=>{const h=mk.includes(e.dataset.k);e.classList.toggle("on",h);e.classList.toggle("dim",!h)});oEls.forEach(e=>{const h=ok.includes(e.dataset.o);e.classList.toggle("on",h);e.classList.toggle("dim",!h)})}
+function clear(){cur=null;[...mEls,...oEls].forEach(e=>e.classList.remove("on","dim"));trace.innerHTML=idle}
+mEls.forEach(e=>e.addEventListener("click",()=>{const k=e.dataset.k;if(cur==="m"+k)return clear();cur="m"+k;const m=MODS.find(x=>x.k===k);const os=ORGS.filter(o=>o.m.includes(k));paint([k],os.map(o=>o.id));
+ trace.innerHTML=`<h3>${esc(m.n)}</h3><p class="m">${esc(m.d)}. Applied at ${os.length} organisation${os.length>1?"s":""}:</p><ul>${os.map(o=>`<li><b>${esc(o.n)}</b> (${esc(o.y)}): ${esc(o.p.join("; "))}</li>`).join("")}</ul>`}));
+oEls.forEach(e=>e.addEventListener("click",()=>{const id=e.dataset.o;if(cur==="o"+id)return clear();cur="o"+id;const o=ORGS.find(x=>x.id===id);paint(o.m,[id]);
+ const mods=o.m.map(k=>MODS.find(x=>x.k===k).n);
+ trace.innerHTML=`<h3>${esc(o.n)} · ${esc(o.y)}</h3><p class="m">${esc(o.t)}</p><ul>${o.p.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><p class="m">${mods.length?"Modules: "+esc(mods.join(", ")):"Business analysis and Agile work, no ServiceNow module"}</p>`}));
+}
+</script>
+</body>
+</html>
