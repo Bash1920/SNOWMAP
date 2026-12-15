@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurav Ghosh — Product Owner & Senior BA Capability Map</title>
+<meta name="description" content="Capability map of Gaurav Ghosh, Product Owner and Senior Business Analyst: skills, domains and evidence across 10 organisations, 2014–2026.">
+<style>
+  :root {
+    --bg: #f7f8fb; --card: #ffffff; --ink: #1b2333; --muted: #5d6779; --line: #e3e7ef;
+    --accent: #1f3864; --accent-2: #2f6fde;
+    --g-bfsi: #2f6fde; --g-health: #11998e; --g-ai: #8a4fd8; --g-ent: #d9822b;
+    --heat: 47, 111, 222;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10141c; --card: #171d28; --ink: #e8ecf3; --muted: #9aa5b8; --line: #2a3242;
+      --accent: #8fb3ff; --accent-2: #6d9cff; --heat: 109, 156, 255;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--accent-2); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 32px 20px 56px; }
+  header h1 { margin: 0; font-size: 30px; letter-spacing: -0.01em; color: var(--accent); }
+  header .title { margin: 4px 0 10px; font-size: 16px; color: var(--muted); }
+  header .links { font-size: 14px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 26px; color: var(--accent); line-height: 1.1; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  section { margin-top: 36px; }
+  h2 { font-size: 19px; margin: 0 0 4px; }
+  .lead { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+
+  /* Controls */
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px;
+    padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .chip[aria-pressed="true"] { border-color: var(--accent-2); box-shadow: inset 0 0 0 1px var(--accent-2); font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  input[type="search"] { margin-left: auto; min-width: 220px; padding: 7px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; }
+
+  /* Timeline */
+  .tl { display: grid; grid-template-columns: 210px 1fr; row-gap: 6px; align-items: center; }
+  .tl-label { font-size: 13px; padding-right: 12px; text-align: right; cursor: pointer; background: none; border: 0;
+    color: var(--ink); font-family: inherit; }
+  .tl-label small { display: block; color: var(--muted); font-size: 11.5px; }
+  .tl-track { position: relative; height: 22px; border-left: 1px solid var(--line); }
+  .tl-bar { position: absolute; top: 3px; height: 16px; border-radius: 8px; cursor: pointer; border: 0; padding: 0; opacity: .85; }
+  .tl-bar:hover, .tl-bar.on { opacity: 1; outline: 2px solid var(--ink); outline-offset: 1px; }
+  .tl-axis { grid-column: 2; position: relative; height: 22px; font-size: 11.5px; color: var(--muted); }
+  .tl-axis span { position: absolute; transform: translateX(-50%); top: 4px; }
+  .dim { opacity: .28; }
+
+  /* Capability map */
+  .cap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .cap { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 10px; }
+  .cap h3 { margin: 0 0 2px; font-size: 15px; }
+  .cap p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font: inherit; font-size: 12.5px; border-radius: 7px; padding: 4px 8px; cursor: pointer;
+    border: 1px solid var(--line); color: var(--ink); display: inline-flex; gap: 6px; align-items: center; }
+  .pill em { font-style: normal; font-size: 11px; color: var(--muted); }
+  .pill.l1 { background: rgba(var(--heat), .08); }
+  .pill.l2 { background: rgba(var(--heat), .18); }
+  .pill.l3 { background: rgba(var(--heat), .32); border-color: rgba(var(--heat), .5); }
+  .pill.sel { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+  .pill.dim { opacity: .25; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+  .legend i { display: inline-block; width: 18px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; border: 1px solid var(--line); }
+
+  /* Detail */
+  #detail { margin-top: 14px; min-height: 64px; }
+  #detail h3 { margin: 0 0 4px; font-size: 16px; }
+  #detail .meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  #detail ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: rgba(var(--heat), .12); }
+
+  /* Matrix */
+  .mx-wrap { overflow-x: auto; }
+  table.mx { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 760px; font-size: 13px; }
+  .mx th { font-weight: 600; font-size: 12px; color: var(--muted); padding: 4px; text-align: center; vertical-align: bottom; }
+  .mx th.row { text-align: left; color: var(--ink); font-size: 13px; white-space: nowrap; }
+  .mx td { text-align: center; border-radius: 6px; padding: 8px 4px; font-variant-numeric: tabular-nums; }
+  .mx th button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+
+  /* Impact */
+  .impact { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .imp { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .imp b { display: block; font-size: 24px; color: var(--accent); line-height: 1.15; }
+  .imp span { display: block; font-size: 13.5px; margin-top: 2px; }
+  .imp small { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  footer { margin-top: 40px; font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .tl { grid-template-columns: 120px 1fr; }
+    input[type="search"] { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Gaurav Ghosh</h1>
+    <p class="title">Product Owner &amp; Senior Business Analyst · Agentic AI, Generative AI &amp; Workflow Automation · BFSI, Healthcare, Insurance &amp; Enterprise SaaS</p>
+    <div class="links">
+      <span>Bangalore, India</span>
+      <a href="mailto:Gbash1920@gmail.com">Gbash1920@gmail.com</a>
+      <a href="https://github.com/Bash1920?tab=repositories">github.com/Bash1920</a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section aria-labelledby="tl-h">
+    <h2 id="tl-h">Career timeline</h2>
+    <p class="lead">Each bar is drawn to scale from June 2014 to October 2026. Select an organisation to see its project and the capabilities it used.</p>
+    <div class="panel"><div class="tl" id="timeline"></div></div>
+  </section>
+
+  <section aria-labelledby="cap-h">
+    <h2 id="cap-h">Capability map</h2>
+    <p class="lead">Every skill below is evidenced in at least one project. Shading shows how many organisations used it; select a skill to see where.</p>
+    <div class="controls" id="controls"></div>
+    <div class="cap-grid" id="caps"></div>
+    <div class="legend">
+      <span><i style="background:rgba(var(--heat),.08)"></i>Used at 1 organisation</span>
+      <span><i style="background:rgba(var(--heat),.18)"></i>2–3 organisations</span>
+      <span><i style="background:rgba(var(--heat),.32)"></i>4 or more</span>
+    </div>
+    <div class="panel" id="detail" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="mx-h">
+    <h2 id="mx-h">Capability depth by organisation</h2>
+    <p class="lead">Number of skills from each capability area used at each organisation, oldest to newest. Product ownership deepens from 2022 onward.</p>
+    <div class="panel mx-wrap"><table class="mx" id="matrix"></table></div>
+  </section>
+
+  <section aria-labelledby="imp-h">
+    <h2 id="imp-h">Selected impact</h2>
+    <p class="lead">Measured outcomes from delivered projects.</p>
+    <div class="impact" id="impact"></div>
+  </section>
+
+  <footer>Capability map generated from project experience, June 2014 – October 2026. Hosted on GitHub Pages.</footer>
+</div>
+
+<script>
+const GROUPS = {
+  bfsi:   { name: 'BFSI & Insurance',      color: 'var(--g-bfsi)' },
+  health: { name: 'Healthcare',            color: 'var(--g-health)' },
+  ai:     { name: 'AI-powered SaaS & OTT', color: 'var(--g-ai)' },
+  ent:    { name: 'Enterprise Technology', color: 'var(--g-ent)' }
+};
+
+const CAPS = [
+  { id: 'ps', name: 'Product Strategy & Ownership', desc: 'Vision, roadmap, MVP and backlog decisions.',
+    skills: ['Product Strategy', 'Product Vision & Roadmap', 'MVP Definition', 'Product Backlog Management', 'Backlog Prioritization', 'Release Planning', 'KPIs & Success Metrics', 'Dependency Management'] },
+  { id: 'ba', name: 'Discovery & Business Analysis', desc: 'Understanding the problem before the solution.',
+    skills: ['Discovery & Requirement Workshops', 'Stakeholder Interviews', 'As-Is / To-Be Process Mapping', 'Customer Journey Mapping', 'Fit-Gap & Gap Analysis', 'Change Impact Analysis', 'SLA & Escalation Design'] },
+  { id: 'rd', name: 'Requirements & Documentation', desc: 'Turning needs into buildable, testable specs.',
+    skills: ['PRD', 'BRD', 'FRD', 'FSD', 'User Stories & Acceptance Criteria', 'API-Level User Stories', 'Requirements Traceability Matrix', 'Docs-as-Code & Technical Writing'] },
+  { id: 'ai', name: 'AI & Workflow Automation', desc: 'Agents, virtual agents and the guardrails around them.',
+    skills: ['Agentic Workflows', 'AI Agents', 'Generative AI Virtual Agents', 'Conversation Design', 'AI Guardrails', 'Human-in-the-Loop Approval', 'Workflow Automation'] },
+  { id: 'id', name: 'Integration & Data', desc: 'APIs, data mapping, migration and reporting.',
+    skills: ['REST APIs & API Contracts', 'Source-to-Target Data Mapping', 'Data Migration', 'Data Reconciliation & Quality', 'SQL', 'Power BI Dashboards', 'CRM & Case Management'] },
+  { id: 'grc', name: 'Governance, Risk & Compliance', desc: 'Regulatory, audit and privacy requirements.',
+    skills: ['Regulatory Compliance', 'Audit Trails & Evidence', 'Privacy & PII Handling', 'PHI / HIPAA Requirements', 'Role-Based Access Control'] },
+  { id: 'ad', name: 'Agile Delivery', desc: 'From sprint to go-live and hypercare.',
+    skills: ['Agile Scrum', 'Sprint Planning & Refinement', 'UAT Planning & Sign-off', 'Cutover & Go-Live', 'Hypercare', 'Defect Triage', 'Mentoring & Team Leadership'] },
+  { id: 'tl', name: 'Tools', desc: 'Day-to-day delivery and analysis tools.',
+    skills: ['Jira', 'Confluence', 'Azure DevOps', 'Postman', 'MS Visio', 'MS Excel', 'Git & GitHub Actions', 'ServiceNow'] }
+];
+
+// Organisations, oldest first. Months are counted inclusively.
+const ORGS = [
+  { id: 'a247', short: '24/7.ai', name: '24/7.ai', role: 'Business Advisor (Policy Servicing Backlog)', from: '2014-06', to: '2015-06', months: 13, group: 'bfsi', domain: 'Insurance',
+    project: 'Insurance Customer Service Case Management Rollout',
+    summary: 'CRM-based case management and chat support for policy servicing: case intake, routing, SLA tracking and an agent desktop, delivered in Agile sprints through UAT and go-live.',
+    impact: ['Faster case handling and better SLA adherence', 'Clearer operational reporting for service leaders'],
+    skills: ['Discovery & Requirement Workshops', 'Fit-Gap & Gap Analysis', 'As-Is / To-Be Process Mapping', 'Backlog Prioritization', 'CRM & Case Management', 'SLA & Escalation Design', 'Agile Scrum', 'UAT Planning & Sign-off', 'Cutover & Go-Live'] },
+  { id: 'exl', short: 'EXL', name: 'EXL', role: 'Senior Business Analyst', from: '2015-08', to: '2017-01', months: 18, group: 'ent', domain: 'Customer lifecycle (order, billing, care)',
+    project: 'Enterprise Digital Transformation of Customer Lifecycle Platform',
+    summary: 'Unified order-to-activate, bill inquiry and dispute handling, with a CSM-based care experience integrated through REST APIs, across 4 Agile squads.',
+    impact: ['Reduced order fallout and repeat billing contacts', 'Improved agent handling time and CSAT'],
+    skills: ['PRD', 'BRD', 'FRD', 'Product Backlog Management', 'Release Planning', 'CRM & Case Management', 'REST APIs & API Contracts', 'Agile Scrum', 'UAT Planning & Sign-off', 'Cutover & Go-Live', 'Hypercare', 'ServiceNow'] },
+  { id: 'acc', short: 'Accenture', name: 'Accenture', role: 'Senior Business Analyst', from: '2017-01', to: '2018-05', months: 17, group: 'bfsi', domain: 'Banking',
+    project: 'Core Banking Data Migration and Validation',
+    summary: 'Source-to-target mapping for CIF/KYC, account, balance and transaction data, with SQL validation and Excel reconciliation traced to regulatory requirements.',
+    impact: ['99.9% of records reconciled', '60% fewer defects per mock cycle across 3 cycles', 'Hypercare closed in 4 weeks with no audit findings'],
+    skills: ['Product Backlog Management', 'Source-to-Target Data Mapping', 'Data Migration', 'Data Reconciliation & Quality', 'SQL', 'MS Excel', 'Regulatory Compliance', 'Audit Trails & Evidence', 'UAT Planning & Sign-off', 'Cutover & Go-Live', 'Hypercare', 'Azure DevOps'] },
+  { id: 'jn', short: 'Juniper', name: 'Juniper Networks (Adecco payroll)', role: 'Senior Business Consultant (Contract)', from: '2018-11', to: '2020-03', months: 17, group: 'ent', domain: 'Enterprise networking',
+    project: 'Campus Wi-Fi Refresh and 802.1X Access Migration',
+    summary: 'Requirements, gap analysis and site rollout for moving from legacy PSK-based access to 802.1X with Juniper Mist.',
+    impact: ['Business sign-off obtained per site', 'Mentored two junior analysts'],
+    skills: ['Discovery & Requirement Workshops', 'Stakeholder Interviews', 'As-Is / To-Be Process Mapping', 'Fit-Gap & Gap Analysis', 'Change Impact Analysis', 'Backlog Prioritization', 'BRD', 'FRD', 'User Stories & Acceptance Criteria', 'Requirements Traceability Matrix', 'Cutover & Go-Live', 'UAT Planning & Sign-off', 'Defect Triage', 'Mentoring & Team Leadership', 'MS Visio', 'ServiceNow'] },
+  { id: 'c5', short: 'Course 5', name: 'Course 5 Intelligence', role: 'Senior Business Analyst (Contract)', from: '2020-04', to: '2021-03', months: 12, group: 'health', domain: 'Healthcare',
+    project: 'Healthcare Operations Analytics and Reporting Platform',
+    summary: 'Self-service Power BI analytics replacing hand-compiled spreadsheets from scheduling, billing and care-coordination systems.',
+    impact: ['25 operational KPIs defined', 'Monthly reporting cut from about 5 days to 1', 'Data accuracy raised to 98%', '80% leader adoption within 2 months'],
+    skills: ['KPIs & Success Metrics', 'Product Backlog Management', 'Discovery & Requirement Workshops', 'Source-to-Target Data Mapping', 'Data Reconciliation & Quality', 'SQL', 'Power BI Dashboards', 'PHI / HIPAA Requirements', 'Role-Based Access Control', 'UAT Planning & Sign-off', 'Cutover & Go-Live', 'Jira'] },
+  { id: 'ness', short: 'Ness', name: 'Ness Digital Engineering', role: 'Lead Technical Writer (Contract)', from: '2021-07', to: '2021-12', months: 6, group: 'ent', domain: 'Product engineering',
+    project: 'Docs-as-Code Release Pipeline',
+    summary: 'Moved product documentation into the engineering release pipeline with Markdown, Git, Hugo and GitHub Actions, with automated linting and release notes.',
+    impact: ['Release-note preparation cut by about 70%', 'Post-release doc defects cut by about 40%', '8 product teams and about 60 engineers onboarded'],
+    skills: ['Docs-as-Code & Technical Writing', 'Workflow Automation', 'Git & GitHub Actions', 'Mentoring & Team Leadership'] },
+  { id: 'htc', short: 'HTC', name: 'HTC Global Services (Client: World Bank)', role: 'Lead Product Owner', from: '2022-02', to: '2023-01', months: 12, group: 'bfsi', domain: 'Digital banking',
+    project: 'Digital Banking Workflow Modernization Program',
+    summary: 'Redesigned customer onboarding and servicing journeys across Agile squads, with BRD, FRD, FSD, API contracts and audit-trail requirements.',
+    impact: ['Onboarding turnaround reduced by 30%', 'Clean regulatory audit outcomes'],
+    skills: ['Product Backlog Management', 'Backlog Prioritization', 'Release Planning', 'Dependency Management', 'Customer Journey Mapping', 'As-Is / To-Be Process Mapping', 'BRD', 'FRD', 'FSD', 'User Stories & Acceptance Criteria', 'REST APIs & API Contracts', 'SQL', 'Postman', 'Regulatory Compliance', 'Audit Trails & Evidence', 'Agile Scrum', 'UAT Planning & Sign-off', 'Cutover & Go-Live', 'Hypercare', 'Mentoring & Team Leadership'] },
+  { id: 'tr', short: 'Trianz', name: 'Trianz', role: 'Senior Business Analyst & Proxy Product Owner (Contract)', from: '2023-09', to: '2024-07', months: 11, group: 'ai', domain: 'OTT streaming',
+    project: 'OTT Subscriber Support Generative AI Virtual Agent',
+    summary: 'A generative AI virtual agent for subscription, payment and playback queries, handing off to agentic workflows for plan changes, payment retries and refunds.',
+    impact: ['Increased ticket deflection', 'Reduced handling time and improved CSAT'],
+    skills: ['Product Strategy', 'Product Vision & Roadmap', 'MVP Definition', 'Product Backlog Management', 'KPIs & Success Metrics', 'Discovery & Requirement Workshops', 'Customer Journey Mapping', 'PRD', 'User Stories & Acceptance Criteria', 'Generative AI Virtual Agents', 'Agentic Workflows', 'Conversation Design', 'AI Guardrails', 'Privacy & PII Handling', 'REST APIs & API Contracts', 'Power BI Dashboards', 'UAT Planning & Sign-off', 'Cutover & Go-Live', 'Hypercare'] },
+  { id: 'bb', short: 'Blackbuck', name: 'Blackbuck Insight (Client: TransUnion)', role: 'Lead Management Consultant – Product Owner', from: '2024-08', to: '2025-05', months: 10, group: 'bfsi', domain: 'Credit information',
+    project: 'Customer Dispute Management Integration with Credit Bureau Systems',
+    summary: 'Integrated a consumer credit dispute portal with member-bank systems for intake, routing and SLA tracking, with regulator-mandated audit trails, across 2 Scrum squads.',
+    impact: ['Reduced dispute turnaround', 'Improved SLA adherence and audit readiness'],
+    skills: ['Product Backlog Management', 'Backlog Prioritization', 'KPIs & Success Metrics', 'As-Is / To-Be Process Mapping', 'SLA & Escalation Design', 'BRD', 'FRD', 'User Stories & Acceptance Criteria', 'Requirements Traceability Matrix', 'REST APIs & API Contracts', 'Source-to-Target Data Mapping', 'Power BI Dashboards', 'Regulatory Compliance', 'Audit Trails & Evidence', 'Agile Scrum', 'Sprint Planning & Refinement', 'UAT Planning & Sign-off', 'Cutover & Go-Live', 'Hypercare', 'Postman'] },
+  { id: 'cb', short: 'Codersbrain', name: 'Codersbrain (Freelance)', role: 'Business Analyst / Project Coordinator (Freelance)', from: '2025-07', to: '2026-10', months: 16, group: 'ai', domain: 'IT operations automation',
+    project: 'Agentic AI Workflow Automation for IT Operations Ticket Actions',
+    summary: 'Agentic workflows integrated with ServiceNow that perform password resets, access requests and ticket updates, with human approval for sensitive actions.',
+    impact: ['35% of targeted L1 ticket actions automated', 'Mean time to resolve cut by 40%', 'About 300 analyst hours saved per month'],
+    skills: ['Product Vision & Roadmap', 'Product Backlog Management', 'Backlog Prioritization', 'Release Planning', 'KPIs & Success Metrics', 'Discovery & Requirement Workshops', 'As-Is / To-Be Process Mapping', 'User Stories & Acceptance Criteria', 'API-Level User Stories', 'Agentic Workflows', 'AI Agents', 'AI Guardrails', 'Human-in-the-Loop Approval', 'Workflow Automation', 'REST APIs & API Contracts', 'Power BI Dashboards', 'Audit Trails & Evidence', 'Agile Scrum', 'Sprint Planning & Refinement', 'UAT Planning & Sign-off', 'Cutover & Go-Live', 'Hypercare', 'Jira', 'Confluence', 'Postman', 'ServiceNow'] }
+];
+
+const IMPACT = [
+  ['35%', 'of targeted L1 ticket actions automated', 'Codersbrain · agentic AI'],
+  ['40%', 'cut in mean time to resolve', 'Codersbrain · agentic AI'],
+  ['30%', 'faster customer onboarding', 'HTC · digital banking'],
+  ['99.9%', 'of migrated records reconciled', 'Accenture · core banking'],
+  ['60%', 'fewer defects per mock migration cycle', 'Accenture · core banking'],
+  ['5 → 1 day', 'monthly reporting turnaround', 'Course 5 · healthcare analytics'],
+  ['98%', 'data accuracy on operational KPIs', 'Course 5 · healthcare analytics'],
+  ['~70%', 'less release-note preparation', 'Ness · docs-as-code']
+];
+
+// Which organisations used each skill
+const USED = {};
+CAPS.forEach(c => c.skills.forEach(s => USED[s] = []));
+ORGS.forEach(o => o.skills.forEach(s => {
+  if (!USED[s]) { console.warn('Unmapped skill:', s); USED[s] = []; }
+  USED[s].push(o.id);
+}));
+const orgById = Object.fromEntries(ORGS.map(o => [o.id, o]));
+
+const state = { org: null, group: null, skill: null, query: '' };
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v;
+    else if (k === 'style') n.style.cssText = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  kids.flat().forEach(k => n.append(k instanceof Node ? k : document.createTextNode(k)));
+  return n;
+}
+const monthIndex = ym => { const [y, m] = ym.split('-').map(Number); return y * 12 + (m - 1); };
+const fmt = ym => { const [y, m] = ym.split('-').map(Number); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].at(m - 1) + ' ' + y; };
+const dur = m => (m >= 12 ? Math.floor(m / 12) + ' yr ' : '') + (m % 12 ? (m % 12) + ' mo' : '');
+
+function renderStats() {
+  const months = ORGS.reduce((a, o) => a + o.months, 0) - 1; // Jan 2017 overlap counted once
+  const evidenced = Object.values(USED).filter(a => a.length).length;
+  const s = document.getElementById('stats');
+  s.replaceChildren(
+    el('div', { class: 'stat' }, el('b', {}, Math.round(months / 12) + ' yrs'), el('span', {}, 'Total experience')),
+    el('div', { class: 'stat' }, el('b', {}, String(ORGS.length)), el('span', {}, 'Organisations')),
+    el('div', { class: 'stat' }, el('b', {}, String(CAPS.length)), el('span', {}, 'Capability areas')),
+    el('div', { class: 'stat' }, el('b', {}, String(evidenced)), el('span', {}, 'Skills evidenced in projects'))
+  );
+}
+
+function renderTimeline() {
+  const start = monthIndex('2014-06'), end = monthIndex('2026-10') + 1, span = end - start;
+  const t = document.getElementById('timeline');
+  t.replaceChildren();
+  [...ORGS].reverse().forEach(o => {
+    const left = (monthIndex(o.from) - start) / span * 100;
+    const width = (monthIndex(o.to) + 1 - monthIndex(o.from)) / span * 100;
+    const dimmed = (state.group && o.group !== state.group) || (state.skill && !USED[state.skill].includes(o.id));
+    const label = el('button', { class: 'tl-label' + (dimmed ? ' dim' : ''), onclick: () => selectOrg(o.id), 'aria-label': 'Show ' + o.name },
+      o.short, el('small', {}, o.role.split(' (')[0] + ' · ' + dur(o.months)));
+    const bar = el('button', {
+      class: 'tl-bar' + (state.org === o.id ? ' on' : '') + (dimmed ? ' dim' : ''),
+      style: `left:${left}%;width:${width}%;background:${GROUPS[o.group].color}`,
+      title: `${o.name}: ${fmt(o.from)} – ${fmt(o.to)} (${dur(o.months)})`,
+      'aria-label': `${o.name}, ${fmt(o.from)} to ${fmt(o.to)}`,
+      onclick: () => selectOrg(o.id)
+    });
+    t.append(label, el('div', { class: 'tl-track' }, bar));
+  });
+  const axis = el('div', { class: 'tl-axis' });
+  for (let y = 2015; y <= 2026; y++) {
+    const pct = (y * 12 - start) / span * 100;
+    axis.append(el('span', { style: `left:${pct}%` }, String(y)));
+  }
+  t.append(el('div'), axis);
+}
+
+function renderControls() {
+  const c = document.getElementById('controls');
+  c.replaceChildren();
+  const all = el('button', { class: 'chip', 'aria-pressed': String(!state.group && !state.org), onclick: () => { state.group = null; state.org = null; state.skill = null; renderAll(); } }, 'All');
+  c.append(all);
+  Object.entries(GROUPS).forEach(([k, g]) => {
+    c.append(el('button', { class: 'chip', 'aria-pressed': String(state.group === k), onclick: () => { state.group = state.group === k ? null : k; state.org = null; renderAll(); } },
+      el('span', { class: 'dot', style: `background:${g.color}` }), g.name));
+  });
+  const q = el('input', { type: 'search', placeholder: 'Search a skill, e.g. API', 'aria-label': 'Search skills' });
+  q.value = state.query;
+  q.addEventListener('input', e => { state.query = e.target.value.toLowerCase(); renderCaps(); });
+  c.append(q);
+}
+
+function activeOrgIds() {
+  if (state.org) return [state.org];
+  if (state.group) return ORGS.filter(o => o.group === state.group).map(o => o.id);
+  return null;
+}
+
+function renderCaps() {
+  const g = document.getElementById('caps');
+  g.replaceChildren();
+  const active = activeOrgIds();
+  CAPS.forEach(cap => {
+    const pills = cap.skills.filter(s => USED[s].length).map(s => {
+      const n = USED[s].length;
+      const lvl = n >= 4 ? 'l3' : n >= 2 ? 'l2' : 'l1';
+      const off = (active && !USED[s].some(id => active.includes(id))) || (state.query && !s.toLowerCase().includes(state.query));
+      return el('button', {
+        class: `pill ${lvl}${off ? ' dim' : ''}${state.skill === s ? ' sel' : ''}`,
+        title: 'Used at ' + USED[s].map(id => orgById[id].short).join(', '),
+        onclick: () => selectSkill(s)
+      }, s, el('em', {}, String(n)));
+    });
+    g.append(el('div', { class: 'cap' }, el('h3', {}, cap.name), el('p', {}, cap.desc), el('div', { class: 'pills' }, pills)));
+  });
+}
+
+function renderDetail() {
+  const d = document.getElementById('detail');
+  if (state.org) {
+    const o = orgById[state.org];
+    d.replaceChildren(
+      el('h3', {}, o.name),
+      el('div', { class: 'meta' }, `${o.role} · ${fmt(o.from)} – ${fmt(o.to)} (${dur(o.months)}) · ${o.domain}`),
+      el('div', {}, el('b', {}, 'Project: '), o.project),
+      el('div', { style: 'margin-top:4px' }, o.summary),
+      el('ul', {}, o.impact.map(i => el('li', {}, i))),
+      el('div', { class: 'tags' }, o.skills.map(s => el('span', { class: 'tag' }, s)))
+    );
+  } else if (state.skill) {
+    const ids = USED[state.skill];
+    d.replaceChildren(
+      el('h3', {}, state.skill),
+      el('div', { class: 'meta' }, `Used at ${ids.length} organisation${ids.length > 1 ? 's' : ''}`),
+      el('ul', {}, ids.map(id => { const o = orgById[id]; return el('li', {}, el('b', {}, o.short + ': '), o.project + ` (${fmt(o.from).split(' ')[1]})`); }))
+    );
+  } else {
+    d.replaceChildren(el('div', { class: 'meta' }, 'Select an organisation in the timeline or a skill in the map to see the evidence behind it.'));
+  }
+}
+
+function renderMatrix() {
+  const m = document.getElementById('matrix');
+  m.replaceChildren();
+  const head = el('tr', {}, el('th', {}, ''), ORGS.map(o => el('th', {},
+    el('button', { onclick: () => selectOrg(o.id), title: o.name }, o.short, el('br'), fmt(o.from).split(' ')[1]))));
+  m.append(el('thead', {}, head));
+  const body = el('tbody');
+  CAPS.forEach(cap => {
+    const row = el('tr', {}, el('th', { class: 'row', scope: 'row' }, cap.name));
+    ORGS.forEach(o => {
+      const n = cap.skills.filter(s => o.skills.includes(s)).length;
+      const a = n === 0 ? 0 : Math.min(0.12 + n * 0.09, 0.75);
+      const dim = state.org && state.org !== o.id;
+      row.append(el('td', { style: `background:rgba(var(--heat),${a});${dim ? 'opacity:.3' : ''}`, title: `${o.short}: ${n} ${cap.name} skill${n === 1 ? '' : 's'}` }, n ? String(n) : '·'));
+    });
+    body.append(row);
+  });
+  m.append(body);
+}
+
+function renderImpact() {
+  document.getElementById('impact').replaceChildren(...IMPACT.map(([v, t, s]) =>
+    el('div', { class: 'imp' }, el('b', {}, v), el('span', {}, t), el('small', {}, s))));
+}
+
+function selectOrg(id) { state.org = state.org === id ? null : id; state.skill = null; renderAll(); document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+function selectSkill(s) { state.skill = state.skill === s ? null : s; state.org = null; renderAll(); }
+function renderAll() { renderControls(); renderTimeline(); renderCaps(); renderDetail(); renderMatrix(); }
+
+renderStats(); renderImpact(); renderAll();
+</script>
+</body>
+</html>
