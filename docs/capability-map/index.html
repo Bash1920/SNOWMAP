@@ -31,7 +31,7 @@ h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0}
 </style>
 <header class="top"><div class="wrap">
   <h1>Gaurav Ghosh</h1>
-  <p>ServiceNow Implementation Specialist &amp; Business Analyst. 10+ years taking ServiceNow from requirements and fit-gap through configuration, integration, UAT, go-live and upgrades.</p>
+  <p>ServiceNow Functional Consultant &amp; Business Analyst. 10+ years taking ServiceNow from requirements and fit-gap through configuration, integration, SIT, UAT and go-live across ITSM, CMDB/CSDM, IRM/GRC, CSM and Now Assist.</p>
   <div class="ct">Bengaluru, India · <a href="https://linkedin.com/in/grv019" style="color:#fff">linkedin.com/in/grv019</a></div>
 </div></header>
 
@@ -59,14 +59,18 @@ main{padding:24px 0 48px}
 <main class="wrap">
   <p class="hint">Select a module or an organisation to trace where the work was done. Select it again to clear.</p>
 
-  <section class="layer ba"><div class="lh"><h2>Business analysis layer</h2><span>About 35% of the work</span></div>
+  <section class="layer ba"><div class="lh"><h2>Business analysis layer</h2><span>About 30% of the work</span></div>
     <div class="chips" id="ba"></div></section>
 
-  <section class="layer"><div class="lh"><h2>ServiceNow solution layer</h2><span>About 65% of the work</span></div>
+  <section class="layer"><div class="lh"><h2>ServiceNow solution layer</h2><span>About 70% of the work</span></div>
     <div class="mods" id="mods"></div></section>
 
-  <section class="layer"><div class="lh"><h2>Platform build layer</h2></div><div class="chips" id="plat"></div></section>
+  <section class="layer"><div class="lh"><h2>Configuration &amp; platform build</h2></div><div class="chips" id="plat"></div></section>
   <section class="layer"><div class="lh"><h2>Integration layer</h2></div><div class="chips" id="intg"></div></section>
+
+  <section class="layer"><div class="lh"><h2>Delivery, testing &amp; compliance</h2></div><div class="chips" id="dlv"></div></section>
+  <section class="layer"><div class="lh"><h2>Tools</h2></div><div class="chips" id="tools"></div></section>
+  <section class="layer"><div class="lh"><h2>Certifications</h2></div><div class="chips" id="certs"></div></section>
 
   <section class="layer"><div class="lh"><h2>Organisations, newest first</h2></div><div class="orgs" id="orgs"></div></section>
 
@@ -81,33 +85,31 @@ main{padding:24px 0 48px}
 
 <script>
 {
-const BA=["Discovery workshops","BRD / FRD / FSD","Fit-gap analysis","As-is / to-be mapping","User stories & acceptance criteria","Traceability & RACI","UAT & defect triage","Change & adoption"];
-const PLAT=["Flow Designer & subflows","Business rules & client scripts","Script includes / GlideAjax","UI & data policies","ACLs & domain separation","Import sets & transform maps","Update sets","ATF","Workflow Studio","ServiceNow SDK & Git","Performance Analytics","Release upgrades & clones"];
-const INTG=["IntegrationHub spokes","REST / SOAP","MID Server","Salesforce","Jira","Microsoft Teams","Kafka","AWS / Azure","SIEM & scanners","LDAP / AD / SSO"];
-const MODS=[
- {k:"itsm",n:"ITSM & catalog",d:"Incident, problem, change, request, portal"},
- {k:"itom",n:"ITOM / Discovery",d:"Discovery, MID Server, Service Graph connectors"},
- {k:"cmdb",n:"CMDB / CSDM",d:"Data model, reconciliation, CMDB health"},
- {k:"irm",n:"IRM / GRC",d:"Risk, policy & compliance, audit, TPRM, BCM"},
- {k:"hrsd",n:"HRSD",d:"HR cases, Employee Center, lifecycle events"},
- {k:"csm",n:"CSM",d:"Cases, entitlements, workspaces, portal"},
- {k:"ai",n:"AI & automation",d:"Now Assist, Virtual Agent, AI Agent Studio"}];
-const ORGS=[
- {id:"cb",n:"coder's brain",y:"2025–26",t:"ServiceNow Consultant — Implementation Architect",m:["itsm","ai"],tag:"ITSM · Now Assist · Agentic AI",p:["ITSM & Now Assist for a banking client: Incident, Problem, Change and Request","Virtual Agent topics, AI Agent Studio pilot with guardrails, risk-based Change automation, ATF regression suite"]},
- {id:"bb",n:"Black Buck Insight",y:"2024–25",t:"Lead Management Consultant (Implementation Specialist / Senior BA)",m:["hrsd","ai"],tag:"HRSD · AI · Upgrades",p:["HR Service Delivery implementation & automation, TransUnion CIBIL","AI-powered service operations: Now Assist, Virtual Agent & Agentic AI (healthcare client)"]},
- {id:"tr",n:"Trianz Holdings",y:"2023–24",t:"ServiceNow Implementation Consultant / BA",m:["csm"],tag:"CSM · Integrations",p:["Customer Service Management & enterprise integrations, Equinix"]},
- {id:"htc",n:"HTC Global Services",y:"2022–23",t:"ServiceNow Implementation Consultant / BA",m:["irm"],tag:"IRM / GRC · Upgrades",p:["Enterprise IRM / GRC implementation, World Bank"]},
- {id:"ness",n:"Ness Digital Engineering",y:"2021",t:"Senior Documentation Writer & Agile Trainer",m:[],tag:"BA · Agile training",p:["Scrum for Product Owners enablement programme"]},
- {id:"c5",n:"Course 5 Intelligence",y:"2020–21",t:"ServiceNow Implementation Consultant / Business Analyst",m:["itom","cmdb","irm"],tag:"CMDB / CSDM · Discovery · GRC",p:["CMDB / CSDM data model & compliance monitoring, Intel"]},
- {id:"jn",n:"Juniper Networks",y:"2018–20",t:"ServiceNow Business Process Consultant",m:["itsm"],tag:"ITSM · Catalog · Portal",p:["Employee onboarding application (ITSM)","Enterprise self-service portal modernisation"]},
- {id:"acc",n:"Accenture",y:"2017–18",t:"Senior Business Associate, ServiceNow Consultant",m:["itsm"],tag:"ITSM · Catalog",p:["ITSM implementation & enhancements"]},
- {id:"exl",n:"EXL Services",y:"2015–17",t:"Associate Business Analyst",m:["itsm","cmdb","irm"],tag:"ITSM · CMDB · GRC",p:["ITSM, CMDB & GRC implementation for banking operations"]},
- {id:"ai247",n:"24/7.ai",y:"2014–15",t:"ServiceNow Administrator Advisor",m:["itsm"],tag:"ITSM · Platform admin",p:["ServiceNow platform operations & MID Server hardening"]}];
+const BA=["Discovery workshops", "BRD / FRD / FDD", "Fit-gap analysis", "Process mapping", "User stories & acceptance criteria", "RACI & traceability", "SIT / UAT & defect triage", "Client query triage", "Risk & blocker escalation"];
+const PLAT=["Tables, forms, lists & views", "UI & data policies", "Catalog items & record producers", "Notifications, SLAs & assignment rules", "Flow Designer & Workflow Studio", "Multi-level approvals & escalations", "Business rules & client scripts", "Script includes / GlideAjax", "Users, groups, roles & ACLs", "Reports & dashboards", "Update sets & instance migration", "ATF", "Service Portal widgets", "ServiceNow SDK & Git"];
+const INTG=["Trigger points & field mapping", "Status sync & error handling", "IntegrationHub spokes", "REST / SOAP", "MID Server", "Service Graph connectors", "Salesforce", "Jira", "Microsoft Teams", "BMC", "Kafka", "SIEM & vulnerability scanners"];
+const MODS=[{k:"itsm",n:"ITSM & Service Catalog",d:"Incident, problem, change, request, catalog, portal"},{k:"cmdb",n:"CMDB / CSDM 5.0",d:"Service modelling, IRE, CMDB Health, data governance"},{k:"irm",n:"IRM / GRC",d:"Risk, policy & compliance, audit, TPRM, BCM"},{k:"csm",n:"CSM",d:"Cases, entitlements, workspaces, customer portal"},{k:"ai",n:"Now Assist & Agentic AI",d:"Now Assist, Virtual Agent, AI Agent Studio"},{k:"itom",n:"ITOM (Discovery)",d:"Discovery, MID Server, Service Graph"}];
+const ORGS=[{id:"cb",n:"coder's brain",y:"2025–26",t:"Senior ServiceNow Implementation Consultant – ITSM & Now Assist",m:["itsm","ai"],tag:"ITSM · Now Assist · Agentic AI",p:["ITSM for a banking client: Incident, Problem, Change and Request","Now Assist, Virtual Agent and an AI Agent Studio pilot with guardrails","Risk-based Change approval routing and an ATF regression suite"]},
+ {id:"bb",n:"Black Buck Insight",y:"2024–25",t:"Lead ServiceNow Functional Consultant – CMDB/CSDM & Now Assist",m:["cmdb","ai"],tag:"CMDB / CSDM · Now Assist",p:["CMDB & CSDM 5.0 data governance and service modelling, TransUnion CIBIL","AI-powered service operations: Now Assist, Virtual Agent & Agentic AI (healthcare client)"]},
+ {id:"tr",n:"Trianz Holdings",y:"2023–24",t:"Senior ServiceNow Functional Consultant – CSM & Integrations",m:["csm"],tag:"CSM · Integrations",p:["Customer Service Management & enterprise integrations, Equinix"]},
+ {id:"htc",n:"HTC Global Services",y:"2022–23",t:"Senior ServiceNow Implementation Consultant – IRM/GRC",m:["irm"],tag:"IRM / GRC",p:["Enterprise IRM / GRC implementation, World Bank"]},
+ {id:"ness",n:"Ness Digital Engineering",y:"2021",t:"Senior Technical Writer & Agile Trainer",m:[],tag:"BA · Agile training",p:["Scrum for Product Owners enablement programme"]},
+ {id:"c5",n:"Course 5 Intelligence",y:"2020–21",t:"ServiceNow Functional Consultant – CMDB & CSDM",m:["itom","cmdb","irm"],tag:"CMDB / CSDM · Discovery · GRC",p:["CMDB / CSDM data model & compliance monitoring, Intel"]},
+ {id:"jn",n:"Juniper Networks",y:"2018–20",t:"ServiceNow Functional Consultant – Service Catalog & Portal",m:["itsm"],tag:"Catalog · Portal",p:["Employee onboarding application","Enterprise self-service portal modernisation"]},
+ {id:"acc",n:"Accenture",y:"2017–18",t:"ServiceNow Business Analyst – ITSM",m:["itsm"],tag:"ITSM · Catalog",p:["ITSM implementation & enhancements"]},
+ {id:"exl",n:"EXL Services",y:"2015–17",t:"Associate Business Analyst – ServiceNow",m:["itsm","cmdb","irm"],tag:"ITSM · CMDB · GRC",p:["ITSM, CMDB & GRC implementation for banking operations"]},
+ {id:"ai247",n:"24/7.ai",y:"2014–15",t:"ServiceNow Administrator",m:["itsm"],tag:"Platform admin",p:["ServiceNow platform operations & MID Server hardening"]}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const chip=a=>a.map(s=>`<span class="chip">${esc(s)}</span>`).join("");
 document.getElementById("ba").innerHTML=chip(BA);
 document.getElementById("plat").innerHTML=chip(PLAT);
 document.getElementById("intg").innerHTML=chip(INTG);
+const DLV=["End-to-end implementation", "Agile Scrum", "SIT & UAT", "Go-live, cutover & hypercare", "Data migration", "CMDB data governance", "ITIL 4", "SOX", "PCI DSS", "Risk & control frameworks", "Third-party risk (TPRM)", "Business continuity (BCM)", "Audit readiness"];
+const TOOLS=["Jira", "Confluence", "Azure DevOps", "Postman", "Git", "ServiceNow SDK", "MS Visio", "Power BI", "SQL", "MS Excel"];
+const CERTS=["ServiceNow Certified System Administrator (CSA)","ITIL 4 Foundation","Micro-certification: CMDB Health","Micro-certification: Flow Designer","Agentic AI Executive micro-certification","CIS-ITSM (in progress)"];
+document.getElementById("dlv").innerHTML=chip(DLV);
+document.getElementById("tools").innerHTML=chip(TOOLS);
+document.getElementById("certs").innerHTML=chip(CERTS);
 document.getElementById("mods").innerHTML=MODS.map(m=>`<button class="card mod" data-k="${m.k}"><b>${esc(m.n)}</b><small>${esc(m.d)}</small></button>`).join("");
 document.getElementById("orgs").innerHTML=ORGS.map(o=>`<button class="card org" data-o="${o.id}"><b>${esc(o.n)}</b><small>${esc(o.y)}</small><i>${esc(o.tag)}</i></button>`).join("");
 const trace=document.getElementById("trace");
