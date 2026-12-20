@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top h1{font-size:clamp(28px,4vw,42px);margin:6px 0 6px}
 .top p{margin:0;color:#d5dcff;max-width:72ch}
 .wrap{max-width:1180px;margin:-60px auto 0;padding:0 max(4vw,16px) 48px}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 20px #0b0e1714}
 .stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em}.stat span{font-size:13px;color:var(--mut)}
 section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px}
@@ -79,7 +79,7 @@ button.chip:hover{border-color:var(--co2)}
 .ba-list{columns:2;gap:24px;font-size:14px;margin:0;padding-left:18px}
 footer{color:var(--mut);font-size:12.5px;margin-top:22px;text-align:center}
 @media(max-width:900px){.det .pj{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "t t";row-gap:6px}.bar .nm{grid-area:n}.bar .pc{grid-area:p}.bar .track{grid-area:t}.bar .pc small{display:inline;margin-left:6px}.row{grid-template-columns:96px minmax(0,1fr)}.ba-list{columns:1}}
-@media(max-width:480px){.stats .stat:last-child{grid-column:1/-1}.bar .nm{font-size:13px}}
+@media(max-width:480px){.bar .nm{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 </head>
@@ -87,7 +87,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:22px;text-align:center}
 <header class="top"><div>
   <div class="kick">ServiceNow capability map</div>
   <h1>Gaurav Ghosh</h1>
-  <p>ServiceNow Functional Consultant / Business Analyst · 12+ years · CMDB, CSDM and IRE · ITSM and ITOM (Discovery, Service Mapping) · IRM/GRC · BFSI, telecom, semiconductors, data centres and energy</p>
+  <p>ServiceNow Functional Consultant / Business Analyst · CMDB, CSDM and IRE · ITSM and ITOM (Discovery, Service Mapping) · IRM/GRC · BFSI, telecom, semiconductors, data centres and energy</p>
 </div></header>
 
 <main class="wrap">
@@ -183,7 +183,7 @@ let PER="all",SEL=null;
 (()=>{const s=ym(ORGS[0].s),e=ym(ORGS.at(-1).e),cov=new Set(),sn=new Set();
   ORGS.forEach(o=>{for(let i=ym(o.s);i<=ym(o.e);i++){cov.add(i);if(!o.nsn)sn.add(i)}});
   const span=e-s+1,clients=new Set(ORGS.flatMap(o=>o.p.map(p=>p.cl)).filter(c=>!/^Internal/.test(c)));
-  $("#stats").innerHTML=[[yrs(span),"Total span, Jun 2014 – Sep 2026"],[yrs(cov.size),"Months actually worked"],[yrs(sn.size),"On ServiceNow"],[ORGS.length,"Organisations"],[clients.size,"Clients"]].map(([b,t])=>`<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("")})();
+  $("#stats").innerHTML=[[yrs(cov.size),`Total experience: ${cov.size} months actually worked`],[yrs(sn.size),`ServiceNow experience: ${sn.size} months`],[ORGS.length,"Organisations"],[clients.size,"Clients"]].map(([b,t])=>`<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("")})();
 
 function totals(){const t={};MODS.forEach(m=>t[m.k]=0);ORGS.filter(o=>PER==="all"||R5.includes(o.k)).forEach(o=>Object.entries(o.m).forEach(([k,v])=>t[k]+=v));return t}
 function pcts(t){const sum=Object.values(t).reduce((a,b)=>a+b,0),raw=MODS.map(m=>({k:m.k,v:sum?t[m.k]*100/sum:0}));
