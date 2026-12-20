@@ -3,130 +3,238 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gaurav Ghosh ServiceNow capability map</title>
-<meta name="claude:search" content="An interactive capability map of a ServiceNow implementation specialist and business analyst. Layers show business analysis work, ServiceNow modules, platform build skills and integrations, with ten organisations below. Clicking a module or an organisation highlights where each was applied and lists the projects. Similar to a portfolio one-pager or a skills architecture diagram.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<title>Gaurav Ghosh – ServiceNow Capability Map</title>
 <style>
-/* VOICE: calm, professional portfolio one-pager for recruiters.
-   IDEA: a solution-architecture stack, like a platform reference diagram.
-   PICTURE: the layered stack itself, live: click a module or organisation to trace links.
-   COLOUR and TYPE: oxford blue band, white panels, magenta for the selected trace; Red Hat Display + Text.
-   LAYOUT: title band, then the stack full width, organisations grid, then the trace panel. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0f1a3a);--ink:light-dark(#0b1f4b,#e8ecf7);--muted:light-dark(#4a5878,#a6b0cc);--line:light-dark(#d5dbea,#263359);--band:#0b1f4b;--acc:#e0115f;--accbg:light-dark(#fde7ef,#3a0f24);--ba:light-dark(#eeedfe,#26215c);--bainc:light-dark(#3c3489,#cecbf6);--sn:light-dark(#e1f5ee,#04342c);--snink:light-dark(#085041,#9fe1cb);--chip:light-dark(#eef1f7,#16234a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* A calm consulting one-pager: navy header band, a module x organisation grid as the centrepiece,
+   weight bars and a career timeline. Click any module, organisation or cell to trace the links. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0b0e17);--card:light-dark(#fff,#121726);--ink:light-dark(#0e1220,#e8ebf4);--mut:light-dark(#525a6e,#9aa3b8);--line:light-dark(#dde2ee,#252c40);--navy:#0f1b4d;--co:#1d4ed8;--co2:light-dark(#1d4ed8,#86a6ff);--soft:light-dark(#eef2ff,#18203a);
+--m-irm:#7c3aed;--m-itom:#0891b2;--m-cmdb:#2563eb;--m-itsm:#16a34a;--m-adm:#64748b;--m-ai:#db2777;--m-cat:#ca8a04;--m-csm:#ea580c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{background:var(--navy);color:#fff;padding:32px max(4vw,16px) 84px}
+.top>div{max-width:1180px;margin:0 auto}
+.kick{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#a9b8ff;font-weight:600}
+.top h1{font-size:clamp(28px,4vw,42px);margin:6px 0 6px}
+.top p{margin:0;color:#d5dcff;max-width:72ch}
+.wrap{max-width:1180px;margin:-60px auto 0;padding:0 max(4vw,16px) 48px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 20px #0b0e1714}
+.stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em}.stat span{font-size:13px;color:var(--mut)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:18px}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sh h2{font-size:21px}.sh p{margin:4px 0 0;color:var(--mut);font-size:14px;max-width:70ch}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:7px 12px;font-size:13.5px;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--co);color:#fff}
+/* weightage */
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:200px minmax(0,1fr) 92px;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:4px 6px;border-radius:8px}
+.bar:hover,.bar.on{background:var(--soft)}
+.bar .nm{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.dot{width:11px;height:11px;border-radius:3px;flex:none}
+.track{height:14px;background:var(--soft);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;transition:width .35s}
+.bar .pc{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.bar .pc small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+/* grid */
+.gwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.grid{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:13.5px}
+.grid th,.grid td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
+.grid thead th{font-weight:600;vertical-align:bottom;background:var(--card);position:sticky;top:0}
+.grid thead th button{border:0;background:none;padding:2px 4px;border-radius:6px;line-height:1.25}
+.grid thead th small{display:block;color:var(--mut);font-weight:400;font-size:11.5px}
+.grid tbody th{text-align:left;font-weight:600;white-space:nowrap;position:sticky;left:0;background:var(--card);z-index:1}
+.grid tbody th button{border:0;background:none;display:flex;align-items:center;gap:8px;padding:2px 4px;border-radius:6px}
+.grid tr:last-child>*{border-bottom:0}
+.cell{width:100%;min-height:34px;border:0;border-radius:7px;font-weight:600;font-variant-numeric:tabular-nums;display:grid;place-items:center}
+.cell.e{background:none;cursor:default;color:var(--line)}
+.grid .tot{font-weight:700}
+.grid .ba td{font-size:12.5px;color:var(--mut)}
+.dim .cell:not(.hl),.dim .hdr:not(.hl){opacity:.22}
+.hdr.hl,.bar.hl{outline:2px solid var(--co2);outline-offset:1px}
+/* timeline */
+.tl{position:relative;padding-top:24px}
+.axis{position:relative;height:18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.axis span{position:absolute;bottom:2px;font-size:11.5px;color:var(--mut);transform:translateX(-50%)}
+.row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px;align-items:center;margin:4px 0}
+.row .lbl{font-size:13.5px;font-weight:600;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane{position:relative;height:30px}
+.seg2{position:absolute;top:3px;height:24px;border-radius:5px;border:0;padding:0;display:flex;overflow:hidden}
+.seg2 i{display:block;height:100%}
+.gap{position:absolute;top:10px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--mut) 0 3px,transparent 3px 6px);opacity:.5}
+/* detail */
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.det .pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.det h3{font-size:19px;margin-bottom:2px}.det .meta{color:var(--mut);font-size:13.5px;margin:0 0 10px}
+.det h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;background:var(--card)}
+button.chip:hover{border-color:var(--co2)}
+.proj{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.proj b{display:block}.proj .meta{margin:2px 0 8px}
+.empty{color:var(--mut);font-size:14px;padding:6px 0}
+.ba-list{columns:2;gap:24px;font-size:14px;margin:0;padding-left:18px}
+footer{color:var(--mut);font-size:12.5px;margin-top:22px;text-align:center}
+@media(max-width:900px){.det .pj{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "t t";row-gap:6px}.bar .nm{grid-area:n}.bar .pc{grid-area:p}.bar .track{grid-area:t}.bar .pc small{display:inline;margin-left:6px}.row{grid-template-columns:96px minmax(0,1fr)}.ba-list{columns:1}}
+@media(max-width:480px){.stats .stat:last-child{grid-column:1/-1}.bar .nm{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 </head>
 <body>
-<style>
-.top{background:var(--band);color:#fff;padding:clamp(24px,4vw,44px) 0}
-.top h1{font-size:clamp(32px,5vw,48px);line-height:1.05;text-wrap:balance}
-.top p{margin:8px 0 0;color:#c9d3ee;max-width:70ch}
-.top .ct{font-size:14px;color:#9fb0dc;margin-top:10px}
-</style>
-<header class="top"><div class="wrap">
+<header class="top"><div>
+  <div class="kick">ServiceNow capability map</div>
   <h1>Gaurav Ghosh</h1>
-  <p>ServiceNow Functional Consultant &amp; Business Analyst. 10+ years taking ServiceNow from requirements and fit-gap through configuration, integration, SIT, UAT and go-live across ITSM, CMDB/CSDM, IRM/GRC, CSM and Now Assist.</p>
-  <div class="ct">Bengaluru, India · <a href="https://linkedin.com/in/grv019" style="color:#fff">linkedin.com/in/grv019</a></div>
+  <p>ServiceNow Functional Consultant / Business Analyst · 12+ years · CMDB, CSDM and IRE · ITSM and ITOM (Discovery, Service Mapping) · IRM/GRC · BFSI, telecom, semiconductors, data centres and energy</p>
 </div></header>
 
-<style>
-main{padding:24px 0 48px}
-.hint{font-size:14px;color:var(--muted);margin:0 0 14px}
-.layer{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
-.lh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.lh h2{font-size:17px}.lh span{font-size:14px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:14px;padding:4px 11px;border-radius:999px;background:var(--chip)}
-.ba .chip{background:var(--ba);color:var(--bainc)}
-.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.card{all:unset;box-sizing:border-box;cursor:pointer;display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;transition:opacity .2s,border-color .2s,background .2s}
-.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.mod{background:var(--sn);color:var(--snink);border-color:transparent}
-.card b{display:block;font:500 15px/1.3 "Red Hat Display",sans-serif}
-.card small{display:block;font-size:13px;line-height:1.4;opacity:.85;margin-top:2px}
-.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
-.org{background:var(--panel)}
-.org i{font-style:normal;color:var(--acc);font-size:13px;font-weight:500;display:block;margin-top:4px}
-.on{border-color:var(--acc)!important;background:var(--accbg)!important;color:var(--ink)!important}
-.dim{opacity:.32}
-</style>
 <main class="wrap">
-  <p class="hint">Select a module or an organisation to trace where the work was done. Select it again to clear.</p>
+  <div class="stats" id="stats"></div>
 
-  <section class="layer ba"><div class="lh"><h2>Business analysis layer</h2><span>About 30% of the work</span></div>
-    <div class="chips" id="ba"></div></section>
+  <section class="card" aria-labelledby="wh">
+    <div class="sh">
+      <div><h2 id="wh">Module weightage</h2><p>Share of ServiceNow months spent on each module. A project that covered several modules has its months split between them.</p></div>
+      <div class="seg" role="group" aria-label="Period"><button type="button" data-per="all" aria-pressed="true">Whole career</button><button type="button" data-per="r5" aria-pressed="false">Last 5 years</button></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <p class="note" id="wnote"></p>
+  </section>
 
-  <section class="layer"><div class="lh"><h2>ServiceNow solution layer</h2><span>About 70% of the work</span></div>
-    <div class="mods" id="mods"></div></section>
+  <section class="card" aria-labelledby="gh">
+    <div class="sh">
+      <div><h2 id="gh">Modules × organisations</h2><p>Months on each module at each organisation, oldest to newest. Click a module, an organisation or a cell to see the details below.</p></div>
+      <button type="button" class="chip" id="reset">Show everything</button>
+    </div>
+    <div class="gwrap"><table class="grid" id="grid"></table></div>
+  </section>
 
-  <section class="layer"><div class="lh"><h2>Organisations, newest first</h2></div><div class="orgs" id="orgs"></div></section>
-<style>
-.trace{background:var(--panel);border:1px solid var(--line);border-left:0;border-radius:0 14px 14px 0;box-shadow:inset 4px 0 0 var(--acc);padding:16px 18px;min-height:96px}
-.trace h3{font-size:18px;margin-bottom:6px}
-.trace ul{margin:6px 0 0;padding-left:20px}.trace li{margin:3px 0}
-.trace .m{color:var(--muted);font-size:14px}
-</style>
-  <section class="trace" id="trace" aria-live="polite"></section>
-<div style="height:12px"></div>
+  <section class="card" aria-label="Details"><div class="det" id="det" aria-live="polite"></div></section>
 
-  <section class="layer"><div class="lh"><h2>Configuration &amp; platform build</h2></div><div class="chips" id="plat"></div></section>
-  <section class="layer"><div class="lh"><h2>Integration layer</h2></div><div class="chips" id="intg"></div></section>
+  <section class="card" aria-labelledby="dh">
+    <div class="sh"><div><h2 id="dh">Career timeline</h2><p>Each bar is coloured by that role's module mix. Dotted lines are gaps between roles. Click a bar for details.</p></div></div>
+    <div class="tl" id="tl"></div>
+  </section>
 
-  <section class="layer"><div class="lh"><h2>Delivery, testing &amp; compliance</h2></div><div class="chips" id="dlv"></div></section>
-  <section class="layer"><div class="lh"><h2>Tools</h2></div><div class="chips" id="tools"></div></section>
-  <section class="layer"><div class="lh"><h2>Certifications</h2></div><div class="chips" id="certs"></div></section>
+  <section class="card" aria-labelledby="bh">
+    <div class="sh"><div><h2 id="bh">Business analysis in every role</h2><p>The functional work that runs across all ServiceNow projects.</p></div></div>
+    <ul class="ba-list">
+      <li>Requirement workshops and stakeholder management</li><li>BRD, FRD and FSD; user stories with acceptance criteria</li>
+      <li>Fit-gap analysis against out-of-the-box capability</li><li>As-is / to-be process mapping</li>
+      <li>Data mapping and migration specifications</li><li>RACI and traceability matrices</li>
+      <li>SIT and UAT planning, defect triage, sign-off</li><li>Sprint demos, playbacks and backlog grooming (Agile Scrum)</li>
+      <li>Training, runbooks, knowledge transfer and hypercare</li><li>Mentoring junior analysts</li>
+    </ul>
+  </section>
 
-
+  <footer>Matches resume version 5 (Jun 2014 – Sep 2026). Certifications: ServiceNow CSA · ITIL 4 Foundation · CIS-ITSM (in progress) · micro-certifications in CMDB Health, Flow Designer and Agentic AI Executive.</footer>
 </main>
 
 <script>
-{
-const BA=["Discovery workshops", "BRD / FRD / FDD", "Fit-gap analysis", "Process mapping", "User stories & acceptance criteria", "RACI & traceability", "SIT / UAT & defect triage", "Client query triage", "Risk & blocker escalation"];
-const PLAT=["Tables, forms, lists & views", "UI & data policies", "Catalog items & record producers", "Notifications, SLAs & assignment rules", "Flow Designer & Workflow Studio", "Multi-level approvals & escalations", "Business rules & client scripts", "Script includes / GlideAjax", "Users, groups, roles & ACLs", "Reports & dashboards", "Update sets & instance migration", "ATF", "Service Portal widgets", "ServiceNow SDK & Git"];
-const INTG=["Trigger points & field mapping", "Status sync & error handling", "IntegrationHub spokes", "REST / SOAP", "MID Server", "Service Graph connectors", "Salesforce", "Jira", "Microsoft Teams", "BMC", "Kafka", "SIEM & vulnerability scanners"];
-const MODS=[{k:"itsm",n:"ITSM & Service Catalog",d:"Incident, problem, change, request, catalog, portal"},{k:"cmdb",n:"CMDB / CSDM 5.0",d:"Service modelling, IRE, CMDB Health, data governance"},{k:"irm",n:"IRM / GRC",d:"Risk, policy & compliance, audit, TPRM, BCM"},{k:"csm",n:"CSM",d:"Cases, entitlements, workspaces, customer portal"},{k:"ai",n:"Now Assist & Agentic AI",d:"Now Assist, Virtual Agent, AI Agent Studio"},{k:"itom",n:"ITOM (Discovery)",d:"Discovery, MID Server, Service Graph"}];
-const ORGS=[{id:"cb",n:"coder's brain",y:"2025–26",t:"Senior ServiceNow Implementation Consultant – ITSM & Now Assist",m:["itsm","ai"],tag:"ITSM · Now Assist · Agentic AI",p:["ITSM for a banking client: Incident, Problem, Change and Request","Now Assist, Virtual Agent and an AI Agent Studio pilot with guardrails","Risk-based Change approval routing and an ATF regression suite"]},
- {id:"bb",n:"Black Buck Insight",y:"2024–25",t:"Lead ServiceNow Functional Consultant – CMDB/CSDM & Now Assist",m:["cmdb","ai"],tag:"CMDB / CSDM · Now Assist",p:["CMDB & CSDM 5.0 data governance and service modelling, TransUnion CIBIL","AI-powered service operations: Now Assist, Virtual Agent & Agentic AI (healthcare client)"]},
- {id:"tr",n:"Trianz Holdings",y:"2023–24",t:"Senior ServiceNow Functional Consultant – CSM & Integrations",m:["csm"],tag:"CSM · Integrations",p:["Customer Service Management & enterprise integrations, Equinix"]},
- {id:"htc",n:"HTC Global Services",y:"2022–23",t:"Senior ServiceNow Implementation Consultant – IRM/GRC",m:["irm"],tag:"IRM / GRC",p:["Enterprise IRM / GRC implementation, World Bank"]},
- {id:"ness",n:"Ness Digital Engineering",y:"2021",t:"Senior Technical Writer & Agile Trainer",m:[],tag:"BA · Agile training",p:["Scrum for Product Owners enablement programme"]},
- {id:"c5",n:"Course 5 Intelligence",y:"2020–21",t:"ServiceNow Functional Consultant – CMDB & CSDM",m:["itom","cmdb","irm"],tag:"CMDB / CSDM · Discovery · GRC",p:["CMDB / CSDM data model & compliance monitoring, Intel"]},
- {id:"jn",n:"Juniper Networks",y:"2018–20",t:"ServiceNow Functional Consultant – Service Catalog & Portal",m:["itsm"],tag:"Catalog · Portal",p:["Employee onboarding application","Enterprise self-service portal modernisation"]},
- {id:"acc",n:"Accenture",y:"2017–18",t:"ServiceNow Business Analyst – ITSM",m:["itsm"],tag:"ITSM · Catalog",p:["ITSM implementation & enhancements"]},
- {id:"exl",n:"EXL Services",y:"2015–17",t:"Associate Business Analyst – ServiceNow",m:["itsm","cmdb","irm"],tag:"ITSM · CMDB · GRC",p:["ITSM, CMDB & GRC implementation for banking operations"]},
- {id:"ai247",n:"24/7.ai",y:"2014–15",t:"ServiceNow Administrator",m:["itsm"],tag:"Platform admin",p:["ServiceNow platform operations & MID Server hardening"]}];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const chip=a=>a.map(s=>`<span class="chip">${esc(s)}</span>`).join("");
-document.getElementById("ba").innerHTML=chip(BA);
-document.getElementById("plat").innerHTML=chip(PLAT);
-document.getElementById("intg").innerHTML=chip(INTG);
-const DLV=["End-to-end implementation", "Agile Scrum", "SIT & UAT", "Go-live, cutover & hypercare", "Data migration", "CMDB data governance", "ITIL 4", "SOX", "PCI DSS", "Risk & control frameworks", "Third-party risk (TPRM)", "Business continuity (BCM)", "Audit readiness"];
-const TOOLS=["Jira", "Confluence", "Azure DevOps", "Postman", "Git", "ServiceNow SDK", "MS Visio", "Power BI", "SQL", "MS Excel"];
-const CERTS=["ServiceNow Certified System Administrator (CSA)","ITIL 4 Foundation","Micro-certification: CMDB Health","Micro-certification: Flow Designer","Agentic AI Executive micro-certification","CIS-ITSM (in progress)"];
-document.getElementById("dlv").innerHTML=chip(DLV);
-document.getElementById("tools").innerHTML=chip(TOOLS);
-document.getElementById("certs").innerHTML=chip(CERTS);
-document.getElementById("mods").innerHTML=MODS.map(m=>`<button class="card mod" data-k="${m.k}"><b>${esc(m.n)}</b><small>${esc(m.d)}</small></button>`).join("");
-document.getElementById("orgs").innerHTML=ORGS.map(o=>`<button class="card org" data-o="${o.id}"><b>${esc(o.n)}</b><small>${esc(o.y)}</small><i>${esc(o.tag)}</i></button>`).join("");
-const trace=document.getElementById("trace");
-const idle=`<h3>Trace a connection</h3><p class="m">Pick any module above to see every organisation where it was applied, or pick an organisation to see its role, projects and modules.</p>`;
-trace.innerHTML=idle;
-let cur=null;
-const mEls=[...document.querySelectorAll(".mod")],oEls=[...document.querySelectorAll(".org")];
-function paint(mk,ok){mEls.forEach(e=>{const h=mk.includes(e.dataset.k);e.classList.toggle("on",h);e.classList.toggle("dim",!h)});oEls.forEach(e=>{const h=ok.includes(e.dataset.o);e.classList.toggle("on",h);e.classList.toggle("dim",!h)})}
-function clear(){cur=null;[...mEls,...oEls].forEach(e=>e.classList.remove("on","dim"));trace.innerHTML=idle}
-mEls.forEach(e=>e.addEventListener("click",()=>{const k=e.dataset.k;if(cur==="m"+k)return clear();cur="m"+k;const m=MODS.find(x=>x.k===k);const os=ORGS.filter(o=>o.m.includes(k));paint([k],os.map(o=>o.id));
- trace.innerHTML=`<h3>${esc(m.n)}</h3><p class="m">${esc(m.d)}. Applied at ${os.length} organisation${os.length>1?"s":""}:</p><ul>${os.map(o=>`<li><b>${esc(o.n)}</b> (${esc(o.y)}): ${esc(o.p.join("; "))}</li>`).join("")}</ul>`}));
-oEls.forEach(e=>e.addEventListener("click",()=>{const id=e.dataset.o;if(cur==="o"+id)return clear();cur="o"+id;const o=ORGS.find(x=>x.id===id);paint(o.m,[id]);
- const mods=o.m.map(k=>MODS.find(x=>x.k===k).n);
- trace.innerHTML=`<h3>${esc(o.n)} · ${esc(o.y)}</h3><p class="m">${esc(o.t)}</p><ul>${o.p.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><p class="m">${mods.length?"Modules: "+esc(mods.join(", ")):"Business analysis and Agile work, no ServiceNow module"}</p>`}));
-}
+const MODS=[
+ {k:"irm",n:"IRM / GRC",c:"var(--m-irm)",skills:["Risk register","Inherent and residual scoring","KRIs","Policy and Compliance","Control testing and attestations","Audit Management","TPRM","BCM","Issue Automation","GRC data migration"]},
+ {k:"itom",n:"ITOM",sub:"Discovery, Service Mapping, Event Mgmt",c:"var(--m-itom)",skills:["Discovery schedules","Patterns and probes","MID Server and credentials","Cloud Discovery (AWS, Azure)","Top-down Service Mapping","Entry points","Event rules","Alert aggregation and correlation","Alert-to-incident"]},
+ {k:"cmdb",n:"CMDB / CSDM",c:"var(--m-cmdb)",skills:["IRE identification rules","IRE API for third-party feeds","Reconciliation rules","Data source precedence","CMDB Health","Duplicate, orphan and stale CIs","CSDM Crawl and Walk","CMDB Workspace","CI certification","Service Graph Connectors","Import sets and transform maps"]},
+ {k:"itsm",n:"ITSM",c:"var(--m-itsm)",skills:["Incident","Major Incident Management","Problem","Change","Request","Knowledge","SLAs","Notifications","Business rules and client scripts","UI policies"]},
+ {k:"adm",n:"Platform administration",c:"var(--m-adm)",skills:["Users and groups","ACLs","MID Server hardening","L2/L3 escalation","Reporting"]},
+ {k:"ai",n:"Now Assist, VA and AI",c:"var(--m-ai)",skills:["Now Assist summarisation","Virtual Agent topics","NLU intents and utterances","AI Agent Studio","Agentic workflows","Virtual Agent Analytics"]},
+ {k:"cat",n:"Service Catalog / Portal",c:"var(--m-cat)",skills:["Catalog items and variables","Approval workflows","Catalog client scripts","Order guides and record producers","Service Portal","Employee Center"]},
+ {k:"csm",n:"CSM",c:"var(--m-csm)",skills:["Case management","Entitlements and SLAs","Agent workspaces","Customer portal","Salesforce, Jira, Teams, BMC and Kafka integrations","Case creation from Virtual Agent","Live-agent handoff"]}];
+const ORGS=[
+ {k:"247",n:"24/7.ai",t:"ServiceNow Administrator",s:"2014-06",e:"2015-06",m:{itsm:10,adm:3},
+  p:[{n:"Major Incident Management",cl:"MBNA",dom:"BFSI – Cards",rel:"Eureka → Fuji",mods:["itsm","adm"],out:"Major incident roles, ACLs, notifications and dashboards for regional support teams, moved through update sets."}]},
+ {k:"exl",n:"EXL Services",t:"Associate Business Analyst – ServiceNow",s:"2015-08",e:"2017-01",m:{itom:5,cmdb:4,irm:9},
+  p:[{n:"Network CI Discovery and CMDB Population",cl:"Verizon",dom:"Telecom",rel:"Helsinki",mods:["itom","cmdb"],out:"Duplicate network CIs down 70%; 85% of in-scope devices discovered; 12 critical services mapped."},
+     {n:"GRC Control Data Integration",cl:"Verizon",dom:"Telecom",rel:"Helsinki",mods:["irm"],out:"Manual consolidation down about 60%; control status refresh from weeks to daily; 98% source-to-GRC match."}]},
+ {k:"acn",n:"Accenture",t:"ServiceNow Business Analyst – ITSM",s:"2017-01",e:"2018-09",m:{itsm:15,cat:6},
+  p:[{n:"ITSM Implementation & Enhancements",cl:"Insurance client",dom:"Insurance",rel:"",mods:["itsm","cat"],out:"Incident, Problem, Change and Request with catalog items and approval workflows; business rules, client scripts and UI policies."}]},
+ {k:"jnpr",n:"Juniper Networks",t:"ServiceNow Functional Consultant",s:"2018-11",e:"2020-03",m:{itom:13,cmdb:4},
+  p:[{n:"Enterprise WAN Service Mapping and Event Correlation",cl:"Internal – Juniper NOC",dom:"Networking",rel:"London → New York",mods:["itom","cmdb"],out:"40 WAN services mapped at 90% relationship accuracy; time to find affected services from 30 to under 5 minutes; alert noise down 40%."}]},
+ {k:"c5",n:"Course 5 Intelligence",t:"ServiceNow Functional Consultant – CMDB & CSDM",s:"2020-04",e:"2021-03",m:{cmdb:5,itom:1,irm:6},
+  p:[{n:"CMDB Identification and Reconciliation Engine (IRE) Implementation",cl:"Intel",dom:"Semiconductors",rel:"",mods:["cmdb","itom"],out:"Identification and reconciliation rules, data-source precedence and third-party feeds routed through the IRE API."},
+     {n:"GRC Migration from Spreadsheets to IRM Control Library",cl:"Intel",dom:"Semiconductors",rel:"Paris",mods:["irm"],out:"250 controls migrated with 100% reconciliation; audit evidence effort down about 30%."}]},
+ {k:"ness",n:"Ness Digital Engineering",t:"Senior Technical Writer & Agile Trainer",s:"2021-07",e:"2021-12",m:{},nsn:6,
+  p:[{n:"Scrum enablement for product owners",cl:"Internal",rel:"",mods:[],out:"6-module Scrum curriculum for 40+ product owners and analysts; templates reused by 5 teams."}]},
+ {k:"htc",n:"HTC Global Services",t:"Senior ServiceNow Implementation Consultant – IRM/GRC",s:"2022-02",e:"2023-01",m:{irm:9,cat:3},
+  p:[{n:"Enterprise Integrated Risk Management (IRM / GRC) Implementation",cl:"World Bank",dom:"Financial services",rel:"",mods:["irm"],out:"Risk, Policy & Compliance, Audit, TPRM and BCM; integrated with SIEM and vulnerability scanners; ATF cut regression effort by 40%."},
+     {n:"Employee Onboarding Application (ITSM)",cl:"Internal",dom:"",rel:"",mods:["cat","itsm"],out:"One manager request automating HR, IT and Facilities provisioning with order guides, record producers and Flow Designer."}]},
+ {k:"trz",n:"Trianz",t:"Senior ServiceNow Functional Consultant",s:"2023-09",e:"2024-07",m:{irm:6,csm:4,cmdb:1},
+  p:[{n:"Integrated Risk Management Rollout for Operational Risk",cl:"Broadcom",dom:"Semiconductors",rel:"Vancouver → Washington DC",mods:["irm","cmdb"],out:"About 150 risks and 300 controls on one platform; 95% of UAT defects closed before go-live; reporting effort down about 40%."},
+     {n:"Customer Service Management (CSM) & Enterprise Integrations",cl:"Equinix",dom:"Data Centres & Interconnection",rel:"",mods:["csm"],out:"Case management, entitlements, SLAs, workspaces and portal; integrations with Salesforce, Jira, Teams, BMC and Kafka."}]},
+ {k:"bb",n:"Black Buck Insight",t:"Lead ServiceNow Functional Consultant – CMDB/CSDM & Now Assist",s:"2024-08",e:"2025-05",m:{cmdb:6,ai:4},
+  p:[{n:"CMDB & CSDM Data Governance and Service Modelling",cl:"TransUnion CIBIL",dom:"BFSI",rel:"CSDM 4.0 → 5.0",mods:["cmdb"],out:"CSDM Crawl and Walk, IRE-driven cleanup and CMDB Workspace certification, with preventive data controls."},
+     {n:"AI-Powered Service Operations: Now Assist, Virtual Agent & Agentic AI",cl:"Healthcare client (NDA)",dom:"Healthcare",rel:"",mods:["ai"],out:"Now Assist summarisation and knowledge generation; Agentic AI incident triage in AI Agent Studio."}]},
+ {k:"cb",n:"coder's brain",t:"Senior ServiceNow Implementation Consultant (Freelance)",s:"2025-07",e:"2026-09",m:{itom:6,cmdb:2,ai:4,csm:2,itsm:1},
+  p:[{n:"Payment Switch Dependency Mapping with Service Mapping",cl:"Capital One",dom:"BFSI – Payments",rel:"Zurich",mods:["itom","cmdb"],out:"95% of in-scope CIs mapped at 90%+ accuracy; impact analysis time down 40%; time to identify impacted services down 30%."},
+     {n:"Virtual Agent for Customer Outage and Meter Query Deflection",cl:"EDF",dom:"Energy & Utilities",rel:"Zurich",mods:["ai","csm","itsm"],out:"About 45% containment and 85% intent accuracy; live in 3 months with no critical defects."}]}];
+const R5=["htc","trz","bb","cb"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const ym=s=>{const[y,m]=s.split("-").map(Number);return y*12+m-1};
+const lab=s=>{const[y,m]=s.split("-").map(Number);return MON[m-1]+" "+y};
+const dur=o=>ym(o.e)-ym(o.s)+1;
+const yrs=n=>{const y=Math.floor(n/12),m=n%12;return[y?`${y} yr${y>1?"s":""}`:"",m?`${m} mo${m>1?"s":""}`:""].filter(Boolean).join(" ")};
+const mod=k=>MODS.find(m=>m.k===k),org=k=>ORGS.find(o=>o.k===k);
+let PER="all",SEL=null;
+
+/* stats: span, worked (overlaps counted once), ServiceNow only */
+(()=>{const s=ym(ORGS[0].s),e=ym(ORGS.at(-1).e),cov=new Set(),sn=new Set();
+  ORGS.forEach(o=>{for(let i=ym(o.s);i<=ym(o.e);i++){cov.add(i);if(!o.nsn)sn.add(i)}});
+  const span=e-s+1,clients=new Set(ORGS.flatMap(o=>o.p.map(p=>p.cl)).filter(c=>!/^Internal/.test(c)));
+  $("#stats").innerHTML=[[yrs(span),"Total span, Jun 2014 – Sep 2026"],[yrs(cov.size),"Months actually worked"],[yrs(sn.size),"On ServiceNow"],[ORGS.length,"Organisations"],[clients.size,"Clients"]].map(([b,t])=>`<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("")})();
+
+function totals(){const t={};MODS.forEach(m=>t[m.k]=0);ORGS.filter(o=>PER==="all"||R5.includes(o.k)).forEach(o=>Object.entries(o.m).forEach(([k,v])=>t[k]+=v));return t}
+function pcts(t){const sum=Object.values(t).reduce((a,b)=>a+b,0),raw=MODS.map(m=>({k:m.k,v:sum?t[m.k]*100/sum:0}));
+  const fl=raw.map(r=>({...r,f:Math.floor(r.v)}));let left=100-fl.reduce((a,r)=>a+r.f,0);
+  [...fl].sort((a,b)=>(b.v-b.f)-(a.v-a.f)).forEach(r=>{if(left>0&&r.v>0){r.f++;left--}});return{sum,p:Object.fromEntries(fl.map(r=>[r.k,r.f]))}}
+function renderBars(){const t=totals(),{sum,p}=pcts(t),order=[...MODS].sort((a,b)=>t[b.k]-t[a.k]).filter(m=>t[m.k]>0);
+  $("#bars").innerHTML=order.map(m=>`<button type="button" class="bar${SEL&&SEL.t==="m"&&SEL.k===m.k?" on":""}" data-m="${m.k}"><span class="nm"><i class="dot" style="background:${m.c}"></i>${esc(m.n)}</span><span class="track"><span class="fill" style="display:block;width:${p[m.k]}%;background:${m.c}"></span></span><span class="pc">${p[m.k]}%<small>${yrs(t[m.k])}</small></span></button>`).join("");
+  $("#wnote").textContent=PER==="all"?`${sum} ServiceNow months from Jun 2014 to Sep 2026. Leaves out 6 months at Ness (technical writing and Agile training). EXL and Accenture overlap by one month, which is counted for both.`:`${sum} months from Feb 2022 to Sep 2026: HTC, Trianz, Black Buck and coder's brain.`}
+function renderGrid(){const t={};MODS.forEach(m=>t[m.k]=0);ORGS.forEach(o=>Object.entries(o.m).forEach(([k,v])=>t[k]+=v));
+  const max=Math.max(...ORGS.flatMap(o=>Object.values(o.m)));
+  let h=`<thead><tr><th style="text-align:left">Module</th>${ORGS.map(o=>`<th><button type="button" class="hdr" data-o="${o.k}">${esc(o.n)}<small>${lab(o.s).replace(/\w+ /,"")}–${lab(o.e).replace(/\w+ /,"")}</small></button></th>`).join("")}<th>Total</th></tr></thead><tbody>`;
+  MODS.forEach(m=>{h+=`<tr><th><button type="button" class="hdr" data-m="${m.k}"><i class="dot" style="background:${m.c}"></i>${esc(m.n)}</button></th>`+ORGS.map(o=>{const v=o.m[m.k];if(!v)return`<td><span class="cell e">·</span></td>`;
+      const a=.18+.82*v/max;return`<td><button type="button" class="cell" data-m="${m.k}" data-o="${o.k}" style="background:color-mix(in srgb,${m.c} ${Math.round(a*100)}%,transparent);color:${a>.55?"#fff":"inherit"}" aria-label="${esc(m.n)} at ${esc(o.n)}: ${v} months">${v}</button></td>`}).join("")+`<td class="tot">${t[m.k]}</td></tr>`});
+  h+=`<tr class="ba"><th style="font-weight:600">Not ServiceNow</th>${ORGS.map(o=>`<td>${o.nsn?`<span class="cell" style="background:var(--soft)">${o.nsn}</span>`:""}</td>`).join("")}<td class="tot">6</td></tr>`;
+  h+=`<tr class="ba"><th style="font-weight:600">Business analysis</th>${ORGS.map(o=>`<td>${o.nsn?"":"✓"}</td>`).join("")}<td></td></tr></tbody>`;
+  $("#grid").innerHTML=h;applySel()}
+function renderTL(){const s=ym(ORGS[0].s),e=ym(ORGS.at(-1).e)+1,W=e-s,x=v=>((v-s)/W*100).toFixed(2)+"%";
+  let h=`<div class="axis">${[2015,2017,2019,2021,2023,2025].map(y=>`<span style="left:${x(y*12)}">${y}</span>`).join("")}</div>`;
+  [...ORGS].reverse().forEach(o=>{const a=ym(o.s),b=ym(o.e)+1,tot=Object.values(o.m).reduce((p,q)=>p+q,0)||1;
+    const fill=o.nsn?`<i style="width:100%;background:var(--mut);opacity:.45"></i>`:MODS.filter(m=>o.m[m.k]).map(m=>`<i style="width:${o.m[m.k]/tot*100}%;background:${m.c}"></i>`).join("");
+    h+=`<div class="row"><span class="lbl" title="${esc(o.n)}">${esc(o.n)}</span><div class="lane"><button type="button" class="seg2 hdr" data-o="${o.k}" style="left:${x(a)};width:${((b-a)/W*100).toFixed(2)}%" aria-label="${esc(o.n)}, ${lab(o.s)} to ${lab(o.e)}">${fill}</button></div></div>`});
+  const sorted=[...ORGS].sort((a,b)=>ym(a.s)-ym(b.s));let gaps="";for(let i=1;i<sorted.length;i++){const g0=ym(sorted[i-1].e)+1,g1=ym(sorted[i].s);if(g1>g0)gaps+=`<span class="gap" style="left:${x(g0)};width:${((g1-g0)/W*100).toFixed(2)}%" title="Gap: ${g1-g0} month${g1-g0>1?"s":""}"></span>`}
+  h+=`<div class="row"><span class="lbl" style="color:var(--mut);font-weight:400">Gaps</span><div class="lane">${gaps}</div></div>`;
+  $("#tl").innerHTML=h}
+function projHTML(p,o){return`<div class="proj"><b>${esc(p.n)}</b><p class="meta">${esc(p.cl)}${p.dom?` · ${esc(p.dom)}`:""}${o?` · ${esc(o.n)}, ${lab(o.s)} – ${lab(o.e)}`:""}${p.rel?` · ${esc(p.rel)}`:""}</p><div class="chips">${p.mods.map(k=>`<button type="button" class="chip" data-m="${k}"><i class="dot" style="background:${mod(k).c}"></i>${esc(mod(k).n)}</button>`).join("")}</div>${p.out?`<p class="note" style="margin-top:8px">${esc(p.out)}</p>`:""}</div>`}
+function renderDet(){const d=$("#det");
+  if(!SEL){d.innerHTML=`<h3>Where to start</h3><p class="meta">Click a module, an organisation, a cell or a timeline bar.</p>
+    <h4>Main focus</h4><div class="chips">${["irm","itom","cmdb"].map(k=>`<button type="button" class="chip" data-m="${k}"><i class="dot" style="background:${mod(k).c}"></i>${esc(mod(k).n)}</button>`).join("")}</div>
+    <p class="note">IRM/GRC is the largest single module. ITOM and CMDB/CSDM together make up the largest combined area. In the last 5 years the work moved further into IRM/GRC, CMDB/CSDM, CSM and AI (Now Assist, Virtual Agent, AI Agent Studio).</p>
+    <h4>Clients</h4><div class="chips">${[...new Set(ORGS.flatMap(o=>o.p.map(p=>p.cl)))].map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>`;return}
+  if(SEL.t==="m"){const m=mod(SEL.k),os=ORGS.filter(o=>o.m[m.k]),tm=os.reduce((a,o)=>a+o.m[m.k],0),{p}=pcts(totals());
+    const ps=os.flatMap(o=>o.p.filter(x=>x.mods.includes(m.k)).map(x=>projHTML(x,o)));
+    d.innerHTML=`<h3><i class="dot" style="background:${m.c};display:inline-block;margin-right:8px"></i>${esc(m.n)}</h3><p class="meta">${tm} months · ${p[m.k]}% (${PER==="all"?"whole career":"last 5 years"}) · ${os.length} organisation${os.length>1?"s":""}</p>
+      <h4>Skills</h4><div class="chips">${m.skills.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>
+      <h4>Organisations</h4><div class="chips">${os.map(o=>`<button type="button" class="chip" data-o="${o.k}">${esc(o.n)} · ${yrs(o.m[m.k])}</button>`).join("")}</div>
+      <h4>Projects</h4><div class="pj">${ps.join("")}</div>`;return}
+  const o=org(SEL.k),mm=MODS.filter(m=>o.m[m.k]);
+  d.innerHTML=`<h3>${esc(o.n)}</h3><p class="meta">${esc(o.t)}<br>${lab(o.s)} – ${lab(o.e)} · ${yrs(dur(o))}</p>
+    <h4>Modules</h4>${mm.length?`<div class="chips">${mm.map(m=>`<button type="button" class="chip" data-m="${m.k}"><i class="dot" style="background:${m.c}"></i>${esc(m.n)} · ${yrs(o.m[m.k])}</button>`).join("")}</div>`:`<p class="empty">Not a ServiceNow role: technical writing and Agile training.</p>`}
+    <h4>Project${o.p.length>1?"s":""}</h4><div class="pj">${o.p.map(x=>projHTML(x)).join("")}</div>`}
+function applySel(){const g=$("#grid");if(!g)return;g.classList.toggle("dim",!!SEL);
+  $$("#grid .cell,#grid .hdr").forEach(c=>c.classList.toggle("hl",!!SEL&&(SEL.t==="m"?c.dataset.m===SEL.k:c.dataset.o===SEL.k)));
+  $$("#tl .hdr").forEach(c=>c.style.opacity=!SEL?1:SEL.t==="o"?(c.dataset.o===SEL.k?1:.3):(org(c.dataset.o).m[SEL.k]?1:.3))}
+function select(s){SEL=s;renderBars();renderDet();applySel()}
+document.addEventListener("click",e=>{const per=e.target.closest("[data-per]");if(per){PER=per.dataset.per;$$("[data-per]").forEach(b=>b.setAttribute("aria-pressed",b===per));renderBars();renderDet();return}
+  const b=e.target.closest("[data-m],[data-o]");if(!b||b.classList.contains("e"))return;
+  if(b.dataset.m&&b.dataset.o)select(SEL&&SEL.t==="o"&&SEL.k===b.dataset.o?{t:"m",k:b.dataset.m}:{t:"o",k:b.dataset.o});
+  else if(b.dataset.m)select({t:"m",k:b.dataset.m});else select({t:"o",k:b.dataset.o});
+  if(!b.closest("#det")&&matchMedia("(max-width:900px)").matches)$("#det").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#reset").addEventListener("click",()=>select(null));
+renderBars();renderGrid();renderTL();renderDet();
 </script>
 </body>
 </html>
